@@ -18,11 +18,11 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.36 setuptools
 
-      - name: Fix Android Build-Tools & Aidl
+      - name: Fast Link Android SDK & Build-Tools
         run: |
           mkdir -p ~/.buildozer/android/platform
-          cp -r /usr/local/lib/android/sdk ~/.buildozer/android/platform/android-sdk
-          yes | ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33"
+          ln -s /usr/local/lib/android/sdk ~/.buildozer/android/platform/android-sdk
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33"
 
       - name: Build APK with Buildozer
         run: |
