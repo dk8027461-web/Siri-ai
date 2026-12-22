@@ -5,10 +5,10 @@ package.domain = org.dhananjay
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 1.0
-requirements = python3,kivy==2.3.0,requests,urllib3,chardet,idna,certifi,pyjnius
+requirements = python3==3.11.9,kivy==2.3.1,requests,urllib3,chardet,idna,certifi,pyjnius
 orientation = portrait
 fullscreen = 0
-android.permissions = INTERNET,RECORD_AUDIO,CALL_PHONE
+android.permissions = INTERNET,RECORD_AUDIO,CALL_PHONE,CAMERA
 android.api = 33
 android.minapi = 24
 android.build_tools_version = 33.0.2
