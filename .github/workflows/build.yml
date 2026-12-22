@@ -1,36 +1,22 @@
-name: Build Siri APK
+name: Build Flet Siri APK
 on: [push]
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
-
-      - name: Install Dependencies
+          python-version: '3.11'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - name: Install Flet & Build APK
         run: |
-          sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
-          pip install --upgrade pip
-          pip install buildozer cython==0.29.36 setuptools
-
-      - name: Link Android SDK Tools
-        run: |
-          mkdir -p ~/.buildozer/android/platform
-          ln -s /usr/local/lib/android/sdk ~/.buildozer/android/platform/android-sdk
-          sudo ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest /usr/local/lib/android/sdk/tools
-          yes | /usr/local/lib/android/sdk/tools/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33"
-
-      - name: Build APK with Buildozer
-        run: |
-          buildozer -v android debug
-
+          pip install flet requests
+          flet build apk --project "Siri AI" --org "org.dhananjay"
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Siri-AI-Dhananjay-APK
-          path: bin/*.apk
+          path: build/apk/*.apk
